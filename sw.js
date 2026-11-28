@@ -1,4 +1,4 @@
-const CACHE = "elnokta-v2.2.1";
+const CACHE = "elnokta-v2.3.0";
 const SHELL = ["./","index.html","manifest.webmanifest","icon.svg"];
 const SDK = ["app","auth","firestore"].map(n => "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + "-compat.js");
 self.addEventListener("install", e => {
@@ -18,9 +18,14 @@ self.addEventListener("fetch", e => {
     caches.open(CACHE).then(async c => {
       const cached = await c.match(req, {ignoreSearch: true});
       if (cached && isSdk) return cached;
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()); return r; }).catch(() => null);
-      if (cached) return cached;
-      return (await net) || (req.mode === "navigate" ? c.match("index.html") : Response.error());
+      // app files: network first (so updates show up), cache when offline
+      try {
+        const r = await Promise.race([fetch(req), new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 4000))]);
+        if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone());
+        return r;
+      } catch (err) {
+        return cached || (req.mode === "navigate" ? c.match("index.html") : Response.error());
+      }
     })
   );
 });
