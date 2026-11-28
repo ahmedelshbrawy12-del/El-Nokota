@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4C1D95">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>النقطة - El Nokta</title>
+<style>
+:root{
+  --purple:#6D28D9; --purple-deep:#4C1D95; --purple-light:#A78BFA; --purple-container:#EDE9FE;
+  --gold:#C9A227; --green:#16A34A; --green-bg:#DCFCE7; --red:#DC2626; --red-bg:#FEE2E2;
+  --bg:#F7F5FC; --surface:#FFFFFF; --surface-variant:#F0EDF9; --on-bg:#1E1B29;
+  --on-surface:#1E1B29; --on-surface-variant:#5B5470; --outline:#CFC8E3; --primary:#6D28D9;
+  --on-primary:#FFFFFF; --primary-container:#EDE9FE; --on-primary-container:#4C1D95;
+  --header-start:#4C1D95; --header-end:#6D28D9; --chip-bg:#F0EDF9;
+}
+html.dark{
+  --primary:#A78BFA; --on-primary:#2A1350; --primary-container:#3B2370; --on-primary-container:#E9E2FF;
+  --green:#4ADE80; --green-bg:#0F3D24; --red:#F87171; --red-bg:#4A1616;
+  --bg:#171121; --surface:#241B33; --surface-variant:#2E2440; --on-bg:#EDE9F6;
+  --on-surface:#EDE9F6; --on-surface-variant:#B8AED4; --outline:#574A75;
+  --header-start:#2A1350; --header-end:#5B21B6; --chip-bg:#2E2440;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; background:#0e0a17; font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Cairo",sans-serif; color:var(--on-bg);}
+html,body{height:100%; overflow:hidden; overscroll-behavior:none;}
+.phone{position:fixed; top:0; bottom:0; left:0; right:0; width:100%; max-width:420px; margin:0 auto; background:var(--bg);
+  box-shadow:0 0 40px rgba(0,0,0,.5); display:flex; flex-direction:column; overflow:hidden;}
+.screen{flex:1; min-height:0; -webkit-overflow-scrolling:touch; overflow-y:auto; padding:16px; padding-bottom:90px;}
+.card{background:var(--surface); border-radius:18px; box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.row{display:flex; align-items:center;}
+.sp{flex:1;}
+.avatar{border-radius:50%; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.badge{border-radius:12px; padding:6px 10px; font-weight:700; font-size:14px; white-space:nowrap;}
+.field{width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--outline);
+  background:var(--surface); color:var(--on-surface); font-size:15px; font-family:inherit; outline:none;}
+.field:focus{border-color:var(--primary);}
+.field-wrap{margin-bottom:0;}
+.label{font-weight:700; font-size:14px; color:var(--on-surface); margin:14px 0 6px;}
+.btn-primary{width:100%; height:54px; border:none; border-radius:14px; background:var(--primary); color:#fff;
+  font-weight:700; font-size:16px; font-family:inherit; cursor:pointer;}
+.btn-green{background:#16A34A!important;color:#fff!important;}
+.btn-red{background:#DC2626!important;color:#fff!important;}
+.btn-outline{flex:1; height:44px; border:1px solid var(--primary); border-radius:14px; background:transparent;
+  color:var(--primary); font-weight:700; font-family:inherit; cursor:pointer; font-size:14px;}
+.btn-text{border:none; background:transparent; color:var(--primary); font-family:inherit; font-size:14px; cursor:pointer; padding:8px;}
+.chip{padding:8px 14px; border-radius:20px; border:1px solid var(--outline); background:transparent;
+  color:var(--on-surface); font-family:inherit; font-size:13px; cursor:pointer;}
+.chip.on{background:var(--primary); color:var(--on-primary); border-color:var(--primary); font-weight:700;}
+.seg{display:flex; background:var(--surface-variant); border-radius:14px; padding:4px; gap:4px;}
+.seg div{flex:1; text-align:center; padding:12px 0; border-radius:11px; cursor:pointer; color:var(--on-surface-variant);}
+.seg div.on{background:var(--primary); color:#fff; font-weight:700;}
+.bottom-nav{flex-shrink:0; position:relative; padding-bottom:calc(10px + env(safe-area-inset-bottom)) !important; z-index:20; background:var(--surface); border-top:1px solid var(--outline);
+  display:flex; padding:6px 0 10px;}
+.nav-item{flex:1; text-align:center; cursor:pointer; color:var(--on-surface-variant); font-size:12px;}
+.nav-item .ic{font-size:20px; display:block;}
+.nav-item.on{color:var(--primary); font-weight:700;}
+.empty{text-align:center; padding:32px; color:var(--on-surface-variant);}
+.modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+.modal{background:var(--surface); border-radius:20px; padding:20px; width:100%; max-width:340px; color:var(--on-surface);}
+.toast{position:fixed; bottom:100px; left:50%; transform:translateX(-50%); background:#222; color:#fff;
+  padding:10px 20px; border-radius:24px; font-size:14px; z-index:60; animation:fadein .2s;}
+@keyframes fadein{from{opacity:0; transform:translateX(-50%) translateY(10px);} to{opacity:1; transform:translateX(-50%) translateY(0);}}
+.splash{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,#2E1065,#4C1D95,#6D28D9); color:#fff; animation:fadeout .4s 1.2s forwards;}
+@keyframes fadeout{to{opacity:0; visibility:hidden;}}
+.suggest{background:var(--surface-variant); border-radius:12px; margin-top:4px; overflow:hidden;}
+.suggest div{padding:10px 14px; font-weight:700; font-size:14px; cursor:pointer;}
+.suggest div:hover{background:var(--outline);}
+.dropdown{position:absolute; background:var(--surface); border:1px solid var(--outline); border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,.2); z-index:40; min-width:180px; overflow:hidden;}
+.dropdown div{padding:10px 14px; cursor:pointer; font-size:14px; color:var(--on-surface);}
+.dropdown div:hover{background:var(--surface-variant);}
+.switch{width:46px; height:26px; border-radius:13px; background:var(--outline); position:relative; cursor:pointer; flex-shrink:0;}
+.switch.on{background:var(--primary);}
+.switch::after{content:""; position:absolute; width:20px; height:20px; border-radius:50%; background:#fff; top:3px; right:3px; transition:.2s;}
+.switch.on::after{right:23px;}
+.setting-row{display:flex; align-items:center; padding:14px 16px; cursor:pointer;}
+.setting-row+.setting-row{border-top:1px solid var(--surface-variant);}
+@media print{.bottom-nav,.no-print{display:none!important;} body{background:#fff;} .phone{box-shadow:none; max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="splash" id="splash">
+  <div style="font-size:56px;">👑</div>
+  <div style="font-size:56px; font-weight:700;">النقطة</div>
+  <div style="font-size:22px; font-weight:700; color:#C9A227;">El Nokta</div>
+  <div style="height:28px"></div>
+  <div style="font-size:40px;">🥂</div>
+  <div style="height:12px"></div>
+  <div style="font-size:18px; opacity:.9;">نقطة الفرح .. في مكان واحد</div>
+</div>
+<div class="phone">
+  <div class="screen" id="screen"></div>
+  <div class="bottom-nav" id="nav"></div>
+</div>
+<div id="modal-root"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ================= Data & logic (mirrors the Android app) ================= */
+const OCCASION_KINDS = {
+  WEDDING:{label:"فرح",emoji:"💍"}, ENGAGEMENT:{label:"خطوبة",emoji:"💍"},
+  SUBOU:{label:"سبوع",emoji:"👶"}, BIRTHDAY:{label:"عيد ميلاد",emoji:"🎂"},
+  OTHER:{label:"مناسبة أخرى",emoji:"⭐"}
+};
+const DIR = {GIVEN:{label:"أنا اديت نقطة"}, RECEIVED:{label:"أنا أخدت نقطة"}};
+const SETTLE = {THEY_PAID_ME:{label:"استلمت مبلغ"}, I_PAID_THEM:{label:"سددت مبلغ"}};
+const AVATAR_COLORS = ["#7C3AED","#0891B2","#DB2777","#059669","#D97706","#4F46E5"];
+const LS_KEY = "elnokta-preview-v1";
+const DAY = 86400000;
+
+function uid(){ return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+
+function seedData(){
+  const now = Date.now();
+  const ahmed={id:uid(),name:"أحمد",isSample:true}, mohamed={id:uid(),name:"محمد",isSample:true}, mahmoud={id:uid(),name:"محمود",isSample:true};
+  const wA={id:uid(),kind:"WEDDING",hostName:"أحمد",date:now-90*DAY,customTitle:null,isSample:true};
+  const wMe={id:uid(),kind:"WEDDING",hostName:"أنا",date:now-60*DAY,customTitle:"فرحي",isSample:true};
+  const eM={id:uid(),kind:"ENGAGEMENT",hostName:"محمود",date:now-30*DAY,customTitle:null,isSample:true};
+  return {persons:[ahmed,mohamed,mahmoud], occasions:[wA,wMe,eM],
+    entries:[
+      {id:uid(),personId:ahmed.id,occasionId:wA.id,amount:500,direction:"GIVEN",date:wA.date,notes:"",isSample:true},
+      {id:uid(),personId:mohamed.id,occasionId:wMe.id,amount:300,direction:"RECEIVED",date:wMe.date,notes:"",isSample:true},
+      {id:uid(),personId:mahmoud.id,occasionId:eM.id,amount:700,direction:"GIVEN",date:eM.date,notes:"",isSample:true}
+    ],
+    settlements:[{id:uid(),personId:mahmoud.id,amount:200,kind:"THEY_PAID_ME",date:now-10*DAY,note:"",isSample:true}],
+    ownerName:"", themeMode:"SYSTEM", seeded:true};
+}
+
+const emptyData=()=>({persons:[],occasions:[],entries:[],settlements:[],ownerName:"",themeMode:"SYSTEM",seeded:true,lastModified:0});
+let SCOPE=localStorage.getItem("elnokta-scope")||"guest";
+const keyFor=s=>s==="guest"?LS_KEY:"elnokta-v2:"+s;
+let data;
+function loadScope(s){
+  SCOPE=s; localStorage.setItem("elnokta-scope",s); let d=null;
+  try{ d=JSON.parse(localStorage.getItem(keyFor(s)))||null; }catch(e){}
+  if(!d){ d=(s==="guest")?seedData():emptyData(); data=d; if(s==="guest") save(); } else data=d;
+}
+loadScope(SCOPE);
+function save(){ data.lastModified=Date.now(); localStorage.setItem(keyFor(SCOPE), JSON.stringify(data)); if(window.onLocalSave) onLocalSave(); }
+
+const person = id => data.persons.find(p=>p.id===id);
+const occasion = id => data.occasions.find(o=>o.id===id);
+const occasionTitle = o => o.kind==="OTHER" && o.customTitle ? o.customTitle : (OCCASION_KINDS[o.kind].label+" "+o.hostName).trim();
+const personByName = n => data.persons.find(p=>p.name.trim()===n.trim());
+function getOrCreatePerson(name){ name=name.trim(); const ex=personByName(name); if(ex) return ex;
+  const p={id:uid(),name,isSample:false}; data.persons.push(p); return p; }
+function getOrCreateOccasion(kind,hostName,date,customTitle){
+  const host=hostName.trim(); const ct=(customTitle||"").trim()||null;
+  const ex=data.occasions.find(o=>o.kind===kind&&o.hostName===host&&o.date===date&&o.customTitle===ct);
+  if(ex) return ex;
+  const o={id:uid(),kind,hostName:host,date,customTitle:ct,isSample:false}; data.occasions.push(o); return o; }
+
+/* Balance (same rules as logic/Balance.kt) */
+function balanceFor(p){
+  const g=data.entries.filter(e=>e.personId===p.id&&e.direction==="GIVEN").reduce((a,e)=>a+e.amount,0);
+  const r=data.entries.filter(e=>e.personId===p.id&&e.direction==="RECEIVED").reduce((a,e)=>a+e.amount,0);
+  const pm=data.settlements.filter(s=>s.personId===p.id&&s.kind==="THEY_PAID_ME").reduce((a,s)=>a+s.amount,0);
+  const pb=data.settlements.filter(s=>s.personId===p.id&&s.kind==="I_PAID_THEM").reduce((a,s)=>a+s.amount,0);
+  const receivable=g-pm, payable=r-pb, net=receivable-payable;
+  return {person:p,receivable,payable,net,isSettled:Math.abs(receivable)<0.005&&Math.abs(payable)<0.005,
+    hasActivity:g>0||r>0||pm>0||pb>0};
+}
+function allBalances(){ return data.persons.map(balanceFor).sort((a,b)=>a.person.name.localeCompare(b.person.name,"ar")); }
+function totals(bs){ const t={receivable:0,payable:0,owingMe:0,iOwe:0};
+  bs.forEach(b=>{t.receivable+=b.receivable;t.payable+=b.payable;if(b.receivable>0.005)t.owingMe++;if(b.payable>0.005)t.iOwe++;});
+  t.net=t.receivable-t.payable; return t; }
+
+/* Format (same as logic/Format.kt) */
+const egp = v => (v<0?"-":"")+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v%1)<0.005?0:2})+" ج.م";
+const signedEgp = v => (v>=0?"+":"-")+Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v%1)<0.005?0:2})+" ج.م";
+const fdate = ms => { const d=new Date(ms); return d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0"); };
+function parseAmount(s){
+  const eastern="٠١٢٣٤٥٦٧٨٩"; let c="";
+  for(const ch of s){ const i=eastern.indexOf(ch); c+= i>=0? String(i): ch; }
+  c=c.replace(/٫/g,".").replace(/[,\s]/g,"").replace("ج.م","").trim();
+  const v=parseFloat(c); return (!isNaN(v)&&v>0&&v<1e9)?v:null;
+}
+
+/* Arabic search (same as logic/Search.kt) */
+const normSearch = s => s.replace(/[ً-ْٰـ]/g,"")
+  .replace(/أ/g,"ا").replace(/إ/g,"ا").replace(/آ/g,"ا").replace(/ٱ/g,"ا")
+  .replace(/ى/g,"ي").replace(/ئ/g,"ي").replace(/ؤ/g,"و").replace(/ة/g,"ه")
+  .toLowerCase().trim().replace(/\s+/g," ");
+const latinMap={"ا":"a","ب":"b","ت":"t","ث":"s","ج":"g","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"w","ي":"y","ء":"","ة":"h"," ":" ","ى":"y"};
+const toLatin = s => normSearch(s).split("").map(c=>latinMap[c]||c).join("");
+const skel = s => s.replace(/[aeiouwy]/g,"").replace(/ /g,"");
+function matches(q,name){
+  q=normSearch(q); if(!q) return true; const n=normSearch(name);
+  if(n.includes(q)||n.replace(/ /g,"").includes(q.replace(/ /g,""))) return true;
+  if(!/[a-z]/.test(q)) return false;
+  const nl=toLatin(name);
+  if(nl.includes(q)||nl.replace(/ /g,"").includes(q.replace(/ /g,""))) return true;
+  const qw=q.split(" ").filter(Boolean), nw=nl.split(" ").filter(Boolean);
+  return qw.every(w=>{ const qs=skel(w); return qs && nw.some(x=>{ const xs=skel(x); return xs.includes(qs)||(w.length>=3&&xs.startsWith(qs)); }); });
+}
+
+function avatarHtml(name,size){
+  let h=0; for(const c of name) h=(h*31+c.codePointAt(0))|0;
+  const color=AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];
+  const ch=(name.trim()[0]||"؟");
+  return `<div class="avatar" style="width:${size}px;height:${size}px;background:${color};font-size:${Math.round(size*0.42)}px">${ch}</div>`;
+}
+function netBadgeHtml(net){
+  if(net>0.005) return `<span class="badge" style="color:var(--green);background:var(--green-bg)">${signedEgp(net)}</span>`;
+  if(net<-0.005) return `<span class="badge" style="color:var(--red);background:var(--red-bg)">${signedEgp(net)}</span>`;
+  return `<span class="badge" style="color:var(--on-surface-variant);background:var(--surface-variant)">متصفّي ✓</span>`;
+}
+function toast(msg){
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2200);
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* ================= Router & chrome ================= */
+let route = {name:"dashboard"};       // dashboard|people|occasions|settings|add|edit|person|occasion|transactions
+let ui = {};                          // per-screen ephemeral state
+const TABS = [["dashboard","الرئيسية","🏠"],["people","الأشخاص","👤"],["occasions","المناسبات","📅"],["settings","الإعدادات","⚙️"]];
+
+async function refreshApp(){
+  const b=document.getElementById("refreshBtn"); if(b){b.style.transition="transform .8s"; b.style.transform="rotate(360deg)";}
+  try{ if(typeof toast==="function") toast("جاري التحديث..."); }catch(e){}
+  try{ if("serviceWorker" in navigator){ const rs=await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r=>r.update().catch(()=>{}))); } }catch(e){}
+  try{ if(window.caches){ const ks=await caches.keys(); await Promise.all(ks.filter(k=>k.startsWith("elnokta")).map(k=>caches.delete(k))); } }catch(e){}
+  setTimeout(()=>{ location.reload(); },400);
+}
+function go(name, params){ route = Object.assign({name}, params||{}); ui = {}; render(); }
+function back(){ go(route.back || "dashboard"); }
+function applyTheme(){
+  const dark = data.themeMode==="DARK" || (data.themeMode!=="LIGHT" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+}
+function renderNav(){
+  const el=document.getElementById("nav");
+  if(!TABS.some(t=>t[0]===route.name)){ el.style.display="none"; return; }
+  el.style.display="flex";
+  el.innerHTML = TABS.map(t=>`<div class="nav-item ${route.name===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="ic">${t[2]}</span>${t[1]}</div>`).join("");
+}
+function render(){
+  applyTheme();
+  const fn = {dashboard:renderDashboard, people:renderPeople, occasions:renderOccasions, settings:renderSettings,
+    add:renderAddEntry, edit:renderAddEntry, addpeople:renderAddPeople, person:renderPerson, occasion:renderOccasion, transactions:renderTransactions}[route.name];
+  const scr=document.getElementById("screen"), ae=document.activeElement;
+  let fi=-1, cs=0; if(ae&&ae.tagName==="INPUT"&&scr.contains(ae)){ fi=[...scr.querySelectorAll("input")].indexOf(ae); cs=ae.selectionStart; }
+  const same=render._r===route.name&&render._k===(route.id||"")+(route.entryId||""); render._r=route.name; render._k=(route.id||"")+(route.entryId||"");
+  const st=scr.scrollTop;
+  scr.innerHTML = fn();
+  renderNav();
+  scr.scrollTop = same?st:0;
+  if(fi>=0&&same){ const el=scr.querySelectorAll("input")[fi]; if(el&&!el.readOnly){ el.focus(); try{el.setSelectionRange(cs,cs);}catch(e){} } }
+  if(ui.after) ui.after();
+}
+const emptyState = t => `<div class="empty"><div style="font-size:40px">🎉</div><div style="height:8px"></div>${t}</div>`;
+function moneyCard(title, amount, icon, weight){
+  const pos = title.includes("عليا");
+  return `<div class="card" style="background:var(--${pos?"red":"green"}-bg);flex:1;padding:16px">
+    <div class="row"><span style="color:var(--${pos?"red":"green"});font-weight:700">${title}</span><span class="sp"></span>${icon}</div>
+    <div style="height:8px"></div><div style="color:var(--${pos?"red":"green"});font-size:20px;font-weight:700">${egp(amount)}</div></div>`;
+}
+function netCardHtml(net, big, icon){
+  const color = net>0.005 ? "var(--green)" : net<-0.005 ? "var(--red)" : "var(--primary)";
+  return `<div class="card" style="background:${color};width:100%"><div class="row" style="padding:${big?20:16}px">
+    <div><div style="color:rgba(255,255,255,.85);font-size:${big?14:13}px">صافي الحسابات</div>
+    <div style="height:4px"></div><div style="color:#fff;font-size:${big?28:24}px;font-weight:700">${egp(net)}</div></div>
+    <span class="sp"></span><span style="font-size:${big?36:26}px">${icon}</span></div></div>`;
+}
+function personRowHtml(b){
+  return `<div class="card" style="width:100%;cursor:pointer" onclick="go('person',{id:'${b.person.id}',back:'${route.name}'})">
+    <div class="row" style="padding:12px">${avatarHtml(b.person.name,46)}<div style="width:12px"></div>
+    <div style="flex:1"><div style="font-weight:700">${esc(b.person.name)}</div>
+    <div style="display:flex;gap:10px"><span style="font-size:12px;color:var(--green)">ليا عنده: ${egp(b.receivable)}</span>
+    <span style="font-size:12px;color:var(--red)">عليا له: ${egp(b.payable)}</span></div></div>
+    ${netBadgeHtml(b.net)}</div></div>`;
+}
+
+/* ================= Dashboard ================= */
+function renderDashboard(){
+  const q = ui.query||""; const bs=allBalances(); const t=totals(bs);
+  let h = `<div class="row" style="margin-bottom:12px">
+    ${avatarHtml(data.ownerName||"ض",44)}<span class="sp"></span>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:700;color:var(--primary)">👑 النقطة</div>
+    ${data.ownerName?`<div style="font-size:13px;color:var(--on-surface-variant)">أهلاً، ${esc(data.ownerName)} 👋</div>`:""}</div>
+    <span class="sp"></span><span style="font-size:22px">🔔</span></div>`;
+  h += `<div style="margin-bottom:12px"><div style="position:relative">
+    <input class="field" style="background:var(--surface-variant)" placeholder="ابحث عن شخص..." value="${esc(q)}"
+      oninput="ui.query=this.value;render()">
+    <span style="position:absolute;left:14px;top:12px">🔍</span></div></div>`;
+  if(q){
+    h += `<div style="font-weight:700;font-size:17px;margin-bottom:10px">نتائج البحث</div>`;
+    const res = bs.filter(b=>matchesF(q,b.person.name));
+    if(!res.length) return h+emptyState("مفيش شخص بالاسم ده");
+    return h + res.map(b=>`<div style="margin-bottom:10px">${personRowHtml(b)}</div>`).join("");
+  }
+  h += `<div class="row" style="gap:12px;margin-bottom:12px">${moneyCard("فلوس ليا",t.receivable,"⬆️")}${moneyCard("فلوس عليا",t.payable,"⬇️")}</div>`;
+  h += `<div style="margin-bottom:12px">${netCardHtml(t.net,true,"👛")}</div>`;
+  const tile=(title,count)=>`<div class="card" style="flex:1;padding:16px;text-align:center">
+    <div style="font-size:22px">👥</div><div style="font-size:22px;font-weight:700;color:var(--primary)">${count}</div>
+    <div style="font-size:12px;color:var(--on-surface-variant)">${title}</div></div>`;
+  h += `<div class="row" style="gap:12px;margin-bottom:12px">${tile("ليا عندهم",t.owingMe)}${tile("عليا لهم",t.iOwe)}</div>`;
+  h += `<button class="btn-primary btn-green" onclick="go('add',{dir:'given',back:'dashboard'})">➕  إضافة نقطة جديدة</button>
+    <div style="height:10px"></div>
+    <button class="btn-primary btn-red" onclick="go('add',{dir:'received',back:'dashboard'})">تسجيل نقطة جتلي</button>
+    <div style="height:10px"></div>
+    <div class="row" style="gap:12px;margin-bottom:12px">
+      <button class="btn-outline" onclick="go('people')">عرض كل الحسابات</button>
+      <button class="btn-outline" onclick="go('transactions',{back:'dashboard'})">📋  آخر العمليات</button></div>`;
+  return h;
+}
+
+
+/* ===== fuzzy name suggestions (محود -> محمود) ===== */
+const matchesF=(q,n)=>matches(q,n)||nameScore(q,n)!==null;
+function lev(a,b){ const m=a.length,n=b.length; if(!m) return n; if(!n) return m; let p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+function nameScore(q,name){
+  const nq=normSearch(q), nn=normSearch(name); if(!nq) return null;
+  if(nn===nq) return 0;
+  if(nn.startsWith(nq)) return 0.5;
+  if(nn.includes(nq)||nn.replace(/ /g,"").includes(nq.replace(/ /g,""))) return 1;
+  if(matches(q,name)) return 1.5;
+  if(nq.length>=3){ const t=nn.replace(/ /g,""); let k=0; for(const ch of t){ if(ch===nq[k]) k++; if(k===nq.length) break; } if(k===nq.length&&!/ /.test(nq)) return 1.9; }
+  const max = nq.length<=2?0 : nq.length<=4?1 : 2;
+  if(!max) return null;
+  let best=99; const words=nn.split(" ");
+  const cands=[nn,...words]; for(let k=2;k<=words.length;k++) cands.push(words.slice(0,k).join(" "));
+  cands.forEach(w=>{ best=Math.min(best,lev(nq,w)); if(w.length>nq.length) best=Math.min(best,lev(nq,w.slice(0,nq.length))+0.25); });
+  return best<=max?2+best:null;
+}
+function suggestNames(q,limit){
+  return data.persons.map(p=>({n:p.name,s:nameScore(q,p.name)})).filter(x=>x.s!==null&&x.s>0)
+    .sort((a,b)=>a.s-b.s||a.n.localeCompare(b.n,"ar")).slice(0,limit||5).map(x=>x.n);
+}
+function sugHtml(id,list){ return list.map(n=>`<div onmousedown="event.preventDefault()" ontouchstart="event.preventDefault();pickName('${id}',this.dataset.n)" onclick="pickName('${id}',this.dataset.n)" data-n="${esc(n)}">${esc(n)}</div>`).join(""); }
+function onNameInput(el,id){
+  const k=id.split("-"); ui.rows[+k[1]].name=el.value;
+  const box=document.getElementById("sug-"+id), q=el.value.trim();
+  const list=q?suggestNames(q,5):[]; box.className=list.length?"suggest":""; box.innerHTML=sugHtml(id,list);
+}
+function pickName(id,name){
+  const el=document.getElementById("nm-"+id); ui.rows[+id.split("-")[1]].name=name; el.value=name;
+  const box=document.getElementById("sug-"+id); box.className=""; box.innerHTML=""; el.focus();
+}
+function nameField(id,row,placeholder){
+  return `<input class="field" id="nm-${id}" autocomplete="off" placeholder="${placeholder}" value="${esc(row.name)}" oninput="onNameInput(this,'${id}')">
+    <div id="sug-${id}"></div>`;
+}
+/* ================= Add people (names only) ================= */
+function renderAddPeople(){
+  if(!ui.rows){ ui.rows=[{name:"",amount:""}]; ui.err=""; }
+  let h=`<div class="row" style="margin-bottom:14px"><span style="font-size:24px;color:var(--primary)">→</span>
+    <button class="btn-text" style="padding-right:8px" onclick="back()">رجوع</button><span class="sp"></span>
+    <span style="font-weight:700;font-size:20px">إضافة أشخاص</span></div>`;
+  ui.rows.forEach((row,i)=>{
+    h+=`<div class="card" style="padding:12px;margin-bottom:14px"><div class="label" style="margin-top:0">اسم الشخص</div>
+      ${nameField("p-"+i,row,"اكتب اسم الشخص...")}
+      ${ui.rows.length>1?`<button class="btn-text" style="color:var(--red)" onclick="ui.rows.splice(${i},1);render()">حذف</button>`:""}</div>`;
+  });
+  h+=`<button class="btn-text" style="margin-bottom:14px" onclick="ui.rows.push({name:'',amount:''});render()">➕ إضافة شخص تاني</button>
+    <div id="add-err" style="color:var(--red);font-size:13px;margin-bottom:8px">${ui.err||""}</div>
+    <button class="btn-primary" onclick="saveNewPeople()">حفظ</button>`;
+  ui.after=()=>{ const el=document.getElementById("nm-p-"+(ui.rows.length-1)); if(el&&!el.value) el.focus(); };
+  return h;
+}
+function saveNewPeople(){
+  const names=ui.rows.map(r=>r.name.trim()).filter(Boolean);
+  if(!names.length){ ui.err="اكتب اسم الشخص"; render(); return; }
+  let added=0; const seen=new Set(data.persons.map(p=>normSearch(p.name)));
+  names.forEach(n=>{ const k=normSearch(n); if(seen.has(k)) return; seen.add(k); data.persons.push({id:uid(),name:n,isSample:false}); added++; });
+  if(added) save();
+  toast(added?"اتضاف ✅":"الاسم موجود قبل كده"); back();
+}
+
+/* ================= People ================= */
+function renderPeople(){
+  const q=ui.query||"", filter=ui.filter||"ALL", occ=ui.occ||null, from=ui.from||null, to=ui.to||null;
+  let list=allBalances().filter(b=>matchesF(q,b.person.name));
+  if(filter==="OPEN") list=list.filter(b=>!b.isSettled);
+  if(filter==="SETTLED") list=list.filter(b=>b.isSettled);
+  if(occ||from||to) list=list.filter(b=>{
+    const es=data.entries.filter(e=>e.personId===b.person.id);
+    return (!occ||es.some(e=>e.occasionId===occ)) && (!from||es.some(e=>e.date>=from)) && (!to||es.some(e=>e.date<=to));
+  });
+  const FILTERS=[["ALL","الكل"],["OPEN","مفتوحة"],["SETTLED","متصفّاة"]];
+  let h=`<div style="font-weight:700;font-size:22px;margin-bottom:12px">الأشخاص</div>
+    <button class="btn-primary" style="margin-bottom:12px" onclick="go('addpeople',{back:'people'})">👥  إضافة أشخاص</button>
+    <div style="margin-bottom:10px;position:relative">
+      <input class="field" style="background:var(--surface-variant)" placeholder="ابحث عن شخص..." value="${esc(q)}" oninput="ui.query=this.value;render()">
+      <span style="position:absolute;left:14px;top:12px">🔍</span></div>
+    <div class="row" style="gap:8px;margin-bottom:10px">
+      ${FILTERS.map(f=>`<button class="chip ${filter===f[0]?"on":""}" onclick="ui.filter='${f[0]}';render()">${f[1]}</button>`).join("")}
+    </div>
+    <div class="row" style="margin-bottom:14px;position:relative">
+      <button class="btn-text" onclick="ui.occOpen=!ui.occOpen;render()">🎉 المناسبة: ${esc(occ?occasionTitle(occasion(occ)):"كل المناسبات")}</button>
+      <span class="sp"></span>
+      <button class="btn-text" style="font-size:12px" onclick="ui.pickDate='from';render()">${from?fdate(from):"من"}</button>
+      <button class="btn-text" style="font-size:12px" onclick="ui.pickDate='to';render()">${to?fdate(to):"إلى"}</button>
+      ${(occ||from||to)?`<button class="btn-text" style="color:var(--red);font-size:12px" onclick="ui.occ=null;ui.from=null;ui.to=null;render()">مسح</button>`:""}
+      ${ui.occOpen?`<div class="dropdown" style="top:34px;right:0">
+        <div onclick="ui.occ=null;ui.occOpen=false;render()">كل المناسبات</div>
+        ${data.occasions.map(o=>`<div onclick="ui.occ='${o.id}';ui.occOpen=false;render()">${OCCASION_KINDS[o.kind].emoji} ${esc(occasionTitle(o))}</div>`).join("")}
+      </div>`:""}
+    </div>`;
+  if(ui.pickDate){
+    h += `<input type="date" class="field" style="margin-bottom:10px" onchange="const d=new Date(this.value+'T12:00:00');ui['${ui.pickDate}']=d.getTime();ui.pickDate=null;render()">`;
+  }
+  if(!list.length) return h+emptyState("مفيش أشخاص مطابقين");
+  return h+list.map(b=>`<div style="margin-bottom:10px">${personRowHtml(b)}</div>`).join("");
+}
+/* ================= Modals ================= */
+function openModal(html){ document.getElementById("modal-root").innerHTML =
+  `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`; }
+function closeModal(){ document.getElementById("modal-root").innerHTML=""; }
+function confirmDialog(title,text,confirmLabel,onOk){
+  window._onOk=onOk;
+  openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:10px">${title}</div>
+    <div style="font-size:14px;color:var(--on-surface-variant);margin-bottom:18px">${text}</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-text" onclick="closeModal()">إلغاء</button>
+      <button class="btn-text" style="color:var(--red);font-weight:700" onclick="closeModal();window._onOk()">${confirmLabel||"حذف"}</button></div>`);
+}
+
+/* ================= Person detail ================= */
+function renderPerson(){
+  const p=person(route.id);
+  if(!p) return `<div class="empty" style="margin-top:40px">الشخص ده مش موجود<br><button class="btn-text" onclick="back()">رجوع</button></div>`;
+  const b=balanceFor(p);
+  const given=data.entries.filter(e=>e.personId===p.id&&e.direction==="GIVEN").sort((a,b2)=>b2.date-a.date);
+  const received=data.entries.filter(e=>e.personId===p.id&&e.direction==="RECEIVED").sort((a,b2)=>b2.date-a.date);
+  const settles=data.settlements.filter(s=>s.personId===p.id).sort((a,b2)=>b2.date-a.date);
+  const tab=ui.tab||0, shown=tab===0?given:received;
+  const netColor=b.isSettled?"var(--on-surface-variant)":b.net>0.005?"var(--green)":b.net<-0.005?"var(--red)":"var(--on-surface-variant)";
+  let h=`<div class="row" style="margin-bottom:10px">
+    <button class="btn-text" onclick="back()">→  رجوع</button><span class="sp"></span>
+    <span style="font-weight:700;font-size:20px">تفاصيل الحساب</span><span class="sp"></span>
+    <button class="btn-text" onclick="confirmDialog('حذف ${esc(p.name)}؟','هيتم حذف الشخص وكل نقاطه وسداده نهائيًا.','حذف',()=>{deletePerson('${p.id}')})">🗑️</button></div>
+    <div style="text-align:center;margin-bottom:12px">
+      <div style="display:flex;justify-content:center;margin:8px 0">${avatarHtml(p.name,76)}</div>
+      <div style="font-size:22px;font-weight:700">${esc(p.name)}</div>
+      <div style="font-size:13px;color:${netColor}">${b.isSettled?"الحساب متصفّي ✓":"صافي: "+signedEgp(b.net)}</div>
+      <div style="height:12px"></div>
+      <div class="row" style="gap:12px">${moneyCard("فلوس عليا له",b.payable,"⬇️")}${moneyCard("فلوس ليا عنده",b.receivable,"⬆️")}</div>
+      <div style="height:10px"></div>${netCardHtml(b.net,false,b.isSettled?"✅":"👛").replace("صافي الحسابات","صافي الحساب")}
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:4px">
+      <button class="chip ${tab===0?"on":""}" style="flex:1" onclick="ui.tab=0;render()">اللي اديته له (${given.length})</button>
+      <button class="chip ${tab===1?"on":""}" style="flex:1" onclick="ui.tab=1;render()">اللي أخدته منه (${received.length})</button></div>
+    <button class="btn-text" onclick="go('add',{dir:tab===0?'given':'received',person:'${encodeURIComponent(p.name)}',back:'person',backId:'${p.id}'})">➕ إضافة نقطة</button>`;
+  if(!shown.length) h+=emptyState("مفيش نقاط هنا لسه");
+  shown.forEach(e=>{
+    const o=occasion(e.occasionId); const giv=e.direction==="GIVEN";
+    h+=`<div class="card" style="margin-bottom:10px"><div class="row" style="padding:12px">
+      <span style="font-size:26px">${o?OCCASION_KINDS[o.kind].emoji:"🎉"}</span><div style="width:12px"></div>
+      <div style="flex:1"><div style="font-weight:700">في ${o?esc(occasionTitle(o)):"مناسبة"}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">${fdate(e.date)}${e.notes?" • "+esc(e.notes):""}</div></div>
+      <div style="text-align:left"><div style="font-weight:700;color:var(--${giv?"green":"red"})">${signedEgp(giv?e.amount:-e.amount)}</div>
+      <div><button class="btn-text" style="padding:4px" onclick="go('edit',{entryId:'${e.id}',back:'person',backId:'${p.id}'})">✏️</button>
+      <button class="btn-text" style="padding:4px" onclick="confirmDialog('حذف النقطة؟','هيتم حذف النقطة دي نهائيًا.','حذف',()=>{data.entries=data.entries.filter(x=>x.id!=='${e.id}');save();render();})">🗑️</button></div></div>
+    </div></div>`;
+  });
+  h+=`<div style="font-weight:700;font-size:17px;margin:14px 0 10px">سجل السداد</div>`;
+  if(!settles.length) h+=`<div style="font-size:13px;color:var(--on-surface-variant);margin-bottom:10px">مفيش عمليات سداد لسه</div>`;
+  settles.forEach(s=>{
+    h+=`<div class="card" style="margin-bottom:10px"><div class="row" style="padding:12px">
+      <span style="font-size:22px">${s.kind==="THEY_PAID_ME"?"💰":"🤝"}</span><div style="width:12px"></div>
+      <div style="flex:1"><div style="font-weight:700">${SETTLE[s.kind].label}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">${fdate(s.date)}${s.note?" • "+esc(s.note):""}</div></div>
+      <span style="font-weight:700;color:var(--primary)">${egp(s.amount)}</span>
+      <button class="btn-text" style="padding:4px" onclick="confirmDialog('حذف عملية السداد؟','هيتم حذف عملية السداد دي نهائيًا.','حذف',()=>{data.settlements=data.settlements.filter(x=>x.id!=='${s.id}');save();render();})">🗑️</button>
+    </div></div>`;
+  });
+  h+=`<div style="height:8px"></div><button class="btn-primary" onclick="settlementDialog('${p.id}')">💵  تسجيل سداد أو دفع جزء من النقطة</button>`;
+  return h;
+}
+function deletePerson(id){
+  data.persons=data.persons.filter(p=>p.id!==id);
+  data.entries=data.entries.filter(e=>e.personId!==id);
+  data.settlements=data.settlements.filter(s=>s.personId!==id);
+  const used=new Set(data.entries.map(e=>e.occasionId));
+  data.occasions=data.occasions.filter(o=>used.has(o.id));
+  save(); back(); toast("اتمسح ✅");
+}
+function settlementDialog(personId){
+  const b=balanceFor(person(personId));
+  let kind=b.receivable>0.005?"THEY_PAID_ME":"I_PAID_THEM";
+  const draw=()=>{
+    const remaining=kind==="THEY_PAID_ME"?b.receivable:b.payable;
+    openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:14px">تسجيل سداد</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        ${Object.keys(SETTLE).map(k=>`<button class="chip ${kind===k?"on":""}" style="font-size:12px" onclick="window._sk('${k}')">${SETTLE[k].label}</button>`).join("")}
+      </div>
+      <div style="font-size:12px;color:var(--on-surface-variant);margin-bottom:10px">المتبقي على الجانب ده: ${egp(remaining)}</div>
+      <input class="field" id="s-amount" placeholder="المبلغ" inputmode="decimal" style="margin-bottom:10px">
+      <input class="field" id="s-note" placeholder="ملاحظة (اختياري)" style="margin-bottom:10px">
+      <div id="s-err" style="color:var(--red);font-size:12px;margin-bottom:8px"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn-text" onclick="closeModal()">إلغاء</button>
+        <button class="btn-text" style="font-weight:700" onclick="saveSettlement('${personId}')">حفظ</button></div>`);
+    document.getElementById("s-amount").focus();
+  };
+  window._sk=k=>{kind=k;draw();};
+  window.saveSettlement=pid=>{
+    const v=parseAmount(document.getElementById("s-amount").value);
+    const remaining=kind==="THEY_PAID_ME"?b.receivable:b.payable;
+    const err=document.getElementById("s-err");
+    if(v==null){ err.textContent="اكتب مبلغ صحيح أكبر من صفر"; return; }
+    if(v>remaining+0.005){ err.textContent="المبلغ أكبر من المتبقي ("+egp(remaining)+")"; return; }
+    data.settlements.push({id:uid(),personId:pid,amount:v,kind,date:Date.now(),note:document.getElementById("s-note").value.trim(),isSample:false});
+    save(); closeModal(); render(); toast("اتسجل السداد ✅");
+  };
+  draw();
+}
+/* ================= Add / Edit entry ================= */
+function renderAddEntry(){
+  const editing = route.entryId ? data.entries.find(e=>e.id===route.entryId) : null;
+  const isEdit = !!editing;
+  if(ui.direction===undefined){
+    ui.direction = editing? editing.direction : (route.dir==="received"?"RECEIVED":"GIVEN");
+    const o = editing ? occasion(editing.occasionId) : null;
+    ui.kind = o? o.kind : "WEDDING";
+    ui.hostName = o? o.hostName : "";
+    ui.customTitle = o? (o.customTitle||"") : "";
+    ui.date = editing? editing.date : Date.now();
+    ui.notes = editing? editing.notes : "";
+    ui.multi=!!route.multi; ui.err="";
+    ui.rows=[{name: editing? person(editing.personId).name : (route.person?decodeURIComponent(route.person):""),
+              amount: editing? (editing.amount%1===0?String(editing.amount):String(editing.amount)) : ""}];
+    ui.kindOpen=false; ui.showDate=false;
+  }
+  const names=data.persons.map(p=>p.name);
+  const fieldAmount=(row,i)=>`<div class="label">المبلغ بالجنيه المصري</div>
+    <input class="field" placeholder="أدخل المبلغ" inputmode="decimal" value="${esc(row.amount)}" onchange="ui.rows[${i}].amount=this.value" oninput="ui.rows[${i}].amount=this.value">`;
+  let h=`<div class="row" style="margin-bottom:14px">
+    <span style="font-size:24px;color:var(--primary)">→</span>
+    <button class="btn-text" style="padding-right:8px" onclick="back()">رجوع</button><span class="sp"></span>
+    <span style="font-weight:700;font-size:20px">${isEdit?"تعديل نقطة":"إضافة نقطة جديدة"}</span></div>
+    <div class="seg" style="margin-bottom:14px">
+      ${Object.keys(DIR).map(d=>`<div class="${ui.direction===d?"on":""}" onclick="ui.direction='${d}';render()">${DIR[d].label}</div>`).join("")}
+    </div>`;
+  if(!isEdit){
+    h+=`<div class="row" style="margin-bottom:14px">
+      <div style="flex:1"><div style="font-weight:700">أكثر من شخص في نفس المناسبة</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">سجّل نقاط كذا شخص في فرح واحد</div></div>
+      <div class="switch ${ui.multi?"on":""}" onclick="ui.multi=!ui.multi;render()"></div></div>`;
+  }
+  ui.rows.forEach((row,i)=>{
+    h+=`<div class="card" style="padding:12px;margin-bottom:14px">
+      ${ui.multi?`<div class="row" style="margin-bottom:10px"><span style="font-weight:700;color:var(--primary)">الشخص ${i+1}</span><span class="sp"></span>
+        ${ui.rows.length>1?`<button class="btn-text" style="color:var(--red)" onclick="ui.rows.splice(${i},1);render()">حذف</button>`:""}</div>`:""}
+      <div class="label" style="margin-top:0">اسم الشخص</div>
+      ${nameField("e-"+i,row,"اكتب اسم الشخص...")}
+      ${fieldAmount(row,i)}
+    </div>`;
+  });
+  if(ui.multi) h+=`<button class="btn-text" style="margin-bottom:14px" onclick="ui.rows.push({name:'',amount:''});render()">➕ إضافة شخص تاني</button>`;
+  h+=`<div class="label">سبب النقطة</div>
+    <div style="position:relative">
+      <input class="field" readonly style="cursor:pointer" value="${OCCASION_KINDS[ui.kind].emoji}  ${OCCASION_KINDS[ui.kind].label}" onclick="ui.kindOpen=!ui.kindOpen;render()">
+      ${ui.kindOpen?`<div class="dropdown" style="top:48px;right:0;left:0">
+        ${Object.keys(OCCASION_KINDS).map(k=>`<div onclick="ui.kind='${k}';ui.kindOpen=false;render()">${OCCASION_KINDS[k].emoji}  ${OCCASION_KINDS[k].label}</div>`).join("")}</div>`:""}
+    </div>`;
+  if(ui.kind==="OTHER") h+=`<div class="label">اسم المناسبة</div>
+    <input class="field" placeholder="اسم المناسبة (اختياري)" value="${esc(ui.customTitle)}" oninput="ui.customTitle=this.value">`;
+  h+=`<div class="label">اسم صاحب المناسبة</div>
+    <input class="field" placeholder="اسم المناسبة (اختياري)" value="${esc(ui.hostName)}" oninput="ui.hostName=this.value">
+    <div class="label">تاريخ المناسبة</div>
+    <div style="position:relative"><input class="field" readonly style="cursor:pointer" value="📅 ${fdate(ui.date)}" onclick="ui.showDate=!ui.showDate;render()"></div>
+    ${ui.showDate?`<input type="date" class="field" style="margin-top:6px" value="${new Date(ui.date).toISOString().slice(0,10)}"
+      onchange="ui.date=new Date(this.value+'T12:00:00').getTime();ui.showDate=false;render()">`:""}
+    <div class="label">ملاحظات (اختياري)</div>
+    <input class="field" placeholder="أي ملاحظات إضافية..." value="${esc(ui.notes)}" oninput="ui.notes=this.value">
+    <div id="add-err" style="color:var(--red);font-size:13px;margin-top:10px">${ui.err||""}</div>
+    <div style="height:10px"></div>
+    <button class="btn-primary" onclick="saveEntry(${isEdit?"'"+editing.id+"'":"null"})">${isEdit?"حفظ التعديلات":"حفظ النقطة"}</button>`;
+  if(isEdit) h+=`<button class="btn-text" style="width:100%;color:var(--red);font-weight:700;margin-top:8px"
+    onclick="confirmDialog('حذف النقطة؟','هيتم حذف النقطة دي نهائيًا.','حذف',()=>{data.entries=data.entries.filter(x=>x.id!=='${editing.id}');save();back();toast('اتمسحت ✅');})">حذف النقطة</button>`;
+  h+=`<div style="height:24px"></div>`;
+  return h;
+}
+function saveEntry(editId){
+  const rows=ui.rows.map(r=>({name:r.name.trim(),amount:parseAmount(r.amount)}));
+  if(rows.some(r=>!r.name)){ ui.err="اكتب اسم الشخص"; render(); return; }
+  if(rows.some(r=>r.amount==null)){ ui.err="اكتب مبلغ صحيح أكبر من صفر"; render(); return; }
+  const occ=getOrCreateOccasion(ui.kind, ui.hostName || (ui.kind==="OTHER"?ui.customTitle:"بدون اسم"), ui.date, ui.customTitle);
+  if(editId){
+    const e=data.entries.find(x=>x.id===editId); const r=rows[0]; const p=getOrCreatePerson(r.name);
+    Object.assign(e,{personId:p.id,occasionId:occ.id,amount:r.amount,direction:ui.direction,date:ui.date,notes:ui.notes.trim()});
+  } else {
+    rows.forEach(r=>{ const p=getOrCreatePerson(r.name);
+      data.entries.push({id:uid(),personId:p.id,occasionId:occ.id,amount:r.amount,direction:ui.direction,date:ui.date,notes:ui.notes.trim(),isSample:false}); });
+  }
+  save(); toast("اتحفظت ✅"); back();
+}
+
+/* ================= Occasions ================= */
+function renderOccasions(){
+  const q=ui.query||"";
+  const list=data.occasions.filter(o=>!q||matches(q,occasionTitle(o))||matches(q,o.hostName)).sort((a,b)=>b.date-a.date);
+  let h=`<div style="font-weight:700;font-size:22px;margin-bottom:12px">المناسبات</div>
+    <div style="margin-bottom:12px;position:relative">
+      <input class="field" style="background:var(--surface-variant)" placeholder="ابحث عن مناسبة..." value="${esc(q)}" oninput="ui.query=this.value;render()">
+      <span style="position:absolute;left:14px;top:12px">🔍</span></div>`;
+  if(!list.length) return h+emptyState("مفيش مناسبات لسه");
+  list.forEach(o=>{
+    const es=data.entries.filter(e=>e.occasionId===o.id);
+    const paid=es.filter(e=>e.direction==="GIVEN").reduce((a,e)=>a+e.amount,0);
+    const got=es.filter(e=>e.direction==="RECEIVED").reduce((a,e)=>a+e.amount,0);
+    const people=new Set(es.map(e=>e.personId)).size;
+    h+=`<div class="card" style="margin-bottom:10px;cursor:pointer" onclick="go('occasion',{id:'${o.id}',back:'occasions'})">
+      <div class="row" style="padding:14px"><span style="font-size:34px">${OCCASION_KINDS[o.kind].emoji}</span><div style="width:14px"></div>
+      <div style="flex:1"><div style="font-weight:700;font-size:16px">${esc(occasionTitle(o))}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">📅 ${fdate(o.date)}  •  👥 ${people} ${people===1?"شخص":"أشخاص"}</div>
+      <div style="display:flex;gap:10px"><span style="font-size:12px;color:var(--green)">لي دافع: ${egp(paid)}</span>
+      <span style="font-size:12px;color:var(--red)">لي واصل: ${egp(got)}</span></div></div></div></div>`;
+  });
+  return h;
+}
+function renderOccasion(){
+  const o=occasion(route.id);
+  if(!o) return `<button class="btn-text" onclick="back()">→  رجوع</button>`+emptyState("المناسبة دي مش موجودة");
+  const es=data.entries.filter(e=>e.occasionId===o.id).sort((a,b)=>b.date-a.date);
+  const paid=es.filter(e=>e.direction==="GIVEN").reduce((a,e)=>a+e.amount,0);
+  const got=es.filter(e=>e.direction==="RECEIVED").reduce((a,e)=>a+e.amount,0);
+  let h=`<div class="row" style="margin-bottom:10px"><button class="btn-text" onclick="back()">→  رجوع</button>
+    <span class="sp"></span><span style="font-weight:700;font-size:20px">تفاصيل المناسبة</span></div>
+    <div class="card" style="background:var(--primary);margin-bottom:14px"><div style="padding:20px;text-align:center">
+      <div style="font-size:40px">${OCCASION_KINDS[o.kind].emoji}</div>
+      <div style="color:#fff;font-size:22px;font-weight:700">${esc(occasionTitle(o))}</div>
+      <div style="color:rgba(255,255,255,.85);font-size:13px">📅 ${fdate(o.date)}</div>
+      <div style="height:6px"></div>
+      <div style="display:flex;gap:20px;justify-content:center">
+        <span style="color:#BBF7D0;font-weight:700">دفعت: ${egp(paid)}</span>
+        <span style="color:#FECACA;font-weight:700">وصلني: ${egp(got)}</span></div></div></div>
+    <div style="font-weight:700;font-size:17px;margin-bottom:10px">النقاط في المناسبة (${es.length})</div>`;
+  if(!es.length) return h+emptyState("مفيش نقاط مسجلة في المناسبة دي");
+  es.forEach(e=>{
+    const p=person(e.personId); const giv=e.direction==="GIVEN";
+    h+=`<div class="card" style="margin-bottom:10px;cursor:pointer" onclick="go('person',{id:'${e.personId}',back:'occasion',backOcc:'${o.id}'})">
+      <div class="row" style="padding:12px">${avatarHtml(p?p.name:"؟",46)}<div style="width:12px"></div>
+      <div style="flex:1"><div style="font-weight:700">${p?esc(p.name):"شخص محذوف"}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">${DIR[e.direction].label}</div></div>
+      <span style="font-weight:700;color:var(--${giv?"green":"red"})">${signedEgp(giv?e.amount:-e.amount)}</span></div></div>`;
+  });
+  return h;
+}
+
+/* ================= Transactions ================= */
+function renderTransactions(){
+  const ops=[...data.entries.map(e=>({t:"e",...e})),...data.settlements.map(s=>({t:"s",...s}))].sort((a,b)=>b.date-a.date);
+  let h=`<div class="row" style="margin-bottom:14px"><button class="btn-text" onclick="back()">➡ رجوع</button>
+    <span class="sp"></span><span style="font-weight:700;font-size:20px">كل العمليات</span></div>`;
+  if(!ops.length) return h+emptyState("لسه مفيش عمليات، زوّد أول نقطة");
+  ops.forEach(op=>{
+    const p=person(op.personId);
+    let sub, amt, color;
+    if(op.t==="e"){ const o=occasion(op.occasionId); const giv=op.direction==="GIVEN";
+      sub=DIR[op.direction].label+(o?" • في "+esc(occasionTitle(o)):"")+" • "+fdate(op.date);
+      amt=signedEgp(giv?op.amount:-op.amount); color=giv?"var(--green)":"var(--red)";
+    } else {
+      sub=SETTLE[op.kind].label+(op.note?" • "+esc(op.note):"")+" • "+fdate(op.date);
+      amt=egp(op.amount); color="var(--primary)";
+    }
+    h+=`<div class="card" style="margin-bottom:10px"><div class="row" style="padding:12px">
+      ${avatarHtml(p?p.name:"؟",46)}<div style="width:12px"></div>
+      <div style="flex:1"><div style="font-weight:700">${p?esc(p.name):"شخص محذوف"}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">${sub}</div></div>
+      <span style="font-weight:700;color:${color}">${amt}</span></div></div>`;
+  });
+  return h;
+}
+/* ================= Settings ================= */
+function settingRow(icon,title,subtitle,onclick,danger){
+  return `<div class="setting-row" onclick="${onclick}">
+    <span style="font-size:20px">${icon}</span><div style="width:14px"></div>
+    <div style="flex:1"><div style="font-weight:700;color:${danger?"var(--red)":"var(--on-surface)"}">${title}</div>
+    <div style="font-size:12px;color:var(--on-surface-variant)">${subtitle}</div></div>
+    <span style="color:var(--on-surface-variant)">⬅</span></div>`;
+}
+function renderSettings(){
+  const hasSamples=data.persons.some(p=>p.isSample)||data.entries.some(e=>e.isSample);
+  let h=`<div style="position:sticky; top:-16px; z-index:10; background:var(--bg); margin:-16px -16px 12px; padding:16px; display:flex; align-items:center; justify-content:space-between"><div style="font-weight:700;font-size:22px">الإعدادات</div><button id="refreshBtn" onclick="refreshApp()" aria-label="تحديث" style="border:none; background:var(--surface-variant); color:var(--primary); width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer">⟳</button></div>
+    <div class="card" style="margin-bottom:10px"><div class="row" style="padding:16px">
+      ${avatarHtml(data.ownerName||"ض",52)}<div style="width:14px"></div>
+      <div style="flex:1"><div style="font-weight:700;font-size:17px">${esc(data.ownerName)||"اسمك"}</div>
+      <div style="font-size:12px;color:var(--on-surface-variant)">حساب شخصي على الموبايل</div></div>
+      <button class="btn-text" onclick="editNameDialog()">✏️ تعديل</button></div></div>
+    ${cloudCardHtml()}
+    ${membersCardHtml()}
+    <div class="card" style="margin-bottom:10px">
+      ${settingRow("☁️","النسخ الاحتياطي للبيانات","احفظ نسخة من حساباتك في ملف","doBackup()")}
+      ${settingRow("♻️","استعادة البيانات","رجّع حساباتك من نسخة احتياطية","doRestore()")}
+      ${settingRow("📄","تصدير الحسابات PDF","كشف منظم: كل شخص وإجمالي اللي ليا واللي عليا","doPdf()")}
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="setting-row" onclick="data.themeMode=data.themeMode==='DARK'?'LIGHT':'DARK';save();render()">
+        <span style="font-size:20px">🌙</span><div style="width:14px"></div>
+        <div style="flex:1;font-weight:700">الوضع الليلي</div>
+        <div class="switch ${data.themeMode==="DARK"?"on":""}"></div></div>
+      ${settingRow("🌐","اللغة","العربية","toast('الإنجليزية جاية قريب')")}
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      ${settingRow("ℹ️","عن التطبيق","النقطة - إصدار 2.3.2","aboutDialog()")}
+      ${settingRow("🎧","المساعدة والدعم","إزاي تستخدم التطبيق","helpDialog()")}
+      ${hasSamples?settingRow("🧹","حذف البيانات التجريبية","شيل بيانات العرض بس","confirmDialog('حذف البيانات التجريبية؟','هيتم حذف أحمد ومحمد ومحمود التجريبيين ونقاطهم بس.','حذف',clearSamples)"):""}
+    </div>
+    <div class="card">${settingRow("🗑️","حذف كل البيانات","يمسح كل الأشخاص والنقاط نهائيًا","confirmDialog('حذف كل البيانات؟','ده هيمسح كل الأشخاص والنقاط والسداد نهائيًا ومش هينفع ترجعهم.','حذف',()=>{const n=data.ownerName,m=data.themeMode;data={persons:[],occasions:[],entries:[],settlements:[],ownerName:n,themeMode:m,seeded:true};save();render();toast('اتمسحت كل البيانات');})",true)}</div>`;
+  return h;
+}
+function editNameDialog(){
+  openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:14px">اسمك</div>
+    <input class="field" id="owner-name" placeholder="اكتب اسمك" value="${esc(data.ownerName)}" style="margin-bottom:16px">
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-text" onclick="closeModal()">إلغاء</button>
+      <button class="btn-text" style="font-weight:700" onclick="data.ownerName=document.getElementById('owner-name').value.trim();save();closeModal();render()">حفظ</button></div>`);
+}
+function aboutDialog(){
+  openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:10px">👑 النقطة</div>
+    <div style="font-size:14px;color:var(--on-surface-variant);margin-bottom:16px">تطبيق شخصي لإدارة حسابات النقطة في الأفراح والمناسبات.<br><br>بياناتك متخزنة على موبايلك، وتقدر تفعّل المزامنة السحابية من الإعدادات عشان تفتحها من أي موبايل وتشاركها مع عيلتك.</div>
+    <div style="text-align:left"><button class="btn-text" style="font-weight:700" onclick="closeModal()">تمام</button></div>`);
+}
+function helpDialog(){
+  openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:10px">إزاي تستخدم النقطة؟</div>
+    <div style="font-size:14px;color:var(--on-surface-variant);margin-bottom:16px">
+      • «أنا اديت نقطة» = فلوس دفعتها لحد وله ردها ليك.<br>
+      • «أنا أخدت نقطة» = فلوس وصلتك من حد وعليك ردها.<br>
+      • من صفحة الشخص تقدر تسجل سداد كامل أو جزء من النقطة.<br>
+      • من الإعدادات تقدر تاخد نسخة احتياطية أو تصدر PDF.</div>
+    <div style="text-align:left"><button class="btn-text" style="font-weight:700" onclick="closeModal()">تمام</button></div>`);
+}
+function clearSamples(){
+  const sp=new Set(data.persons.filter(p=>p.isSample).map(p=>p.id));
+  const so=new Set(data.occasions.filter(o=>o.isSample).map(o=>o.id));
+  data.persons=data.persons.filter(p=>!p.isSample);
+  data.occasions=data.occasions.filter(o=>!o.isSample);
+  data.entries=data.entries.filter(e=>!e.isSample&&!sp.has(e.personId)&&!so.has(e.occasionId));
+  data.settlements=data.settlements.filter(s=>!s.isSample&&!sp.has(s.personId));
+  save(); render(); toast("اتمسحت البيانات التجريبية");
+}
+function download(filename, text, mime){ saveBlob(filename, new Blob([text],{type:mime})); }
+function doBackup(){ download("elnokta-backup.json", JSON.stringify(data,null,2), "application/json"); toast("اتعملت النسخة الاحتياطية ✅"); }
+function doRestore(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept=".json,application/json";
+  inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; const r=new FileReader();
+    r.onload=()=>{ try{ const imported=JSON.parse(r.result);
+        if(!Array.isArray(imported.persons)||!Array.isArray(imported.entries)) throw 0;
+        imported.seeded=true; data=imported; save(); render(); toast("اترجعت البيانات ✅");
+      }catch(e){ toast("الملف ده مش نسخة احتياطية صح"); } };
+    r.readAsText(f); };
+  inp.click();
+}
+/* ================= PDF export (same layout as the Android PdfReport) ================= */
+function blobToBase64(blob){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.readAsDataURL(blob); }); }
+async function saveBlob(filename, blob){
+  if(window.ElNoktaApp && ElNoktaApp.saveFile){
+    ElNoktaApp.saveFile(filename, blob.type||"application/octet-stream", await blobToBase64(blob)); return;
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),8000);
+}
+function buildPdfBytes(jpegs,pw,ph){
+  const enc=new TextEncoder(), parts=[], offs=[]; let len=0;
+  const push=x=>{ const b=typeof x==="string"?enc.encode(x):x; parts.push(b); len+=b.length; };
+  const n=jpegs.length;
+  push("%PDF-1.4\n");
+  const begin=i=>{ offs[i]=len; push(i+" 0 obj\n"); };
+  begin(1); push("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  begin(2); push("<< /Type /Pages /Count "+n+" /Kids ["+jpegs.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>\nendobj\n");
+  jpegs.forEach((j,i)=>{
+    const p=3+3*i, im=p+1, ct=p+2;
+    begin(p); push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pw+" "+ph+"] /Resources << /XObject << /Im0 "+im+" 0 R >> >> /Contents "+ct+" 0 R >>\nendobj\n");
+    begin(im); push("<< /Type /XObject /Subtype /Image /Width "+j.w+" /Height "+j.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.bytes.length+" >>\nstream\n"); push(j.bytes); push("\nendstream\nendobj\n");
+    const cs="q "+pw+" 0 0 "+ph+" 0 0 cm /Im0 Do Q";
+    begin(ct); push("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+  });
+  const total=3+3*n, xref=len;
+  push("xref\n0 "+total+"\n0000000000 65535 f \n");
+  for(let i=1;i<total;i++) push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+  push("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+  const out=new Uint8Array(len); let o=0; parts.forEach(b=>{ out.set(b,o); o+=b.length; }); return out;
+}
+const pdfNum = v => Math.abs(v).toLocaleString("en-US",{maximumFractionDigits:Math.abs(v%1)<0.005?0:2});
+async function doPdf(){
+  const W=595,H=842,M=40,S=2.5,RH=28, bs=allBalances(), t=totals(bs);
+  const cName=W-M, cLiya=W-M-220, cAleya=M+110;
+  const FONT="Tahoma,'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif";
+  const pages=[]; let cv,ctx,y;
+  const newPage=()=>{ cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S; ctx=cv.getContext("2d");
+    ctx.scale(S,S); ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); ctx.direction="rtl"; ctx.textAlign="right"; y=M; pages.push(cv); };
+  const txt=(s,x,yy,color,size,bold)=>{ ctx.fillStyle=color; ctx.font=(bold?"bold ":"")+size+"px "+FONT; ctx.fillText(s,x,yy); };
+  const headerRow=()=>{ ctx.fillStyle="#4C1D95"; ctx.fillRect(M,y,W-2*M,30);
+    txt("الاسم",cName-8,y+20,"#fff",13,true); txt("فلوس ليا (ج.م)",cLiya-8,y+20,"#fff",13,true); txt("فلوس عليا (ج.م)",cAleya-8,y+20,"#fff",13,true); y+=30; };
+  newPage();
+  txt("النقطة - كشف الحسابات",W-M,y+22,"#4C1D95",22,true); y+=36;
+  const d=new Date(), ds=d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0");
+  txt("تاريخ التصدير: "+ds+(data.ownerName?" • "+data.ownerName:""),W-M,y+8,"#555",11,false); y+=28;
+  headerRow();
+  if(!bs.length){ txt("لسه مفيش حسابات",cName-8,y+20,"#000",12,false); y+=RH; }
+  bs.forEach((b,i)=>{
+    if(y+RH>H-M-70){ newPage(); headerRow(); }
+    if(i%2===1){ ctx.fillStyle="#F3F0FA"; ctx.fillRect(M,y,W-2*M,RH); }
+    txt(b.person.name,cName-8,y+19,"#000",12,true);
+    txt(pdfNum(b.receivable),cLiya-8,y+19,"#16A34A",12,true);
+    txt(pdfNum(b.payable),cAleya-8,y+19,"#DC2626",12,true); y+=RH;
+  });
+  if(y+RH+50>H-M){ newPage(); }
+  ctx.fillStyle="#EDE9FE"; ctx.fillRect(M,y,W-2*M,RH);
+  txt("الإجمالي",cName-8,y+19,"#000",12,true); txt(pdfNum(t.receivable),cLiya-8,y+19,"#16A34A",12,true); txt(pdfNum(t.payable),cAleya-8,y+19,"#DC2626",12,true); y+=RH+24;
+  txt("صافي الحساب: "+(t.net<0?"-":"")+pdfNum(t.net)+" ج.م"+(t.net>0.005?" (ليا)":t.net<-0.005?" (عليا)":" (متصفّي)"),W-M,y,"#4C1D95",22,true);
+  const jpegs=[];
+  for(const c of pages){
+    const url=c.toDataURL("image/jpeg",0.92), bin=atob(url.split(",")[1]), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i); jpegs.push({bytes,w:c.width,h:c.height});
+  }
+  const blob=new Blob([buildPdfBytes(jpegs,W,H)],{type:"application/pdf"});
+  await saveBlob("elnokta-accounts.pdf",blob); toast("اتصدر الـ PDF ✅");
+}
+
+/* ================= Cloud: Firebase auth + sync + members ================= */
+const FIREBASE_CONFIG = {"apiKey":"AIzaSyDwnt0EnJwMkMyqbJWHFu9AYj2whnqGJ3w","authDomain":"el-nokota.firebaseapp.com","projectId":"el-nokota","storageBucket":"el-nokota.firebasestorage.app","messagingSenderId":"720354002562","appId":"1:720354002562:web:3fce88ec95dbb658da169b"};
+const MEMBER_DOMAIN = "@members.elnokota.app";
+const IS_APP = !!window.ElNoktaApp;
+
+function md5hex(str){
+  const bytes=new TextEncoder().encode(str), n=bytes.length;
+  const words=[]; for(let i=0;i<n;i++) words[i>>2]|=bytes[i]<<((i%4)*8);
+  words[n>>2]|=0x80<<((n%4)*8);
+  const total=(((n+8)>>6)+1)*16; for(let i=0;i<total;i++) if(words[i]===undefined) words[i]=0;
+  words[total-2]=(n*8)>>>0; words[total-1]=Math.floor(n*8/4294967296);
+  const S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  const K=[]; for(let i=0;i<64;i++) K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+  let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+  for(let o=0;o<total;o+=16){
+    let A=a0,B=b0,C_=c0,D=d0;
+    for(let i=0;i<64;i++){
+      let F,g;
+      if(i<16){F=(B&C_)|(~B&D);g=i;}
+      else if(i<32){F=(D&B)|(~D&C_);g=(5*i+1)%16;}
+      else if(i<48){F=B^C_^D;g=(3*i+5)%16;}
+      else{F=C_^(B|~D);g=(7*i)%16;}
+      F=(F+A+K[i]+words[o+g])>>>0;
+      A=D;D=C_;C_=B;
+      const s=S[(i>>4)*4+(i%4)];
+      B=(B+((F<<s)|(F>>>(32-s))))>>>0;
+    }
+    a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C_)>>>0;d0=(d0+D)>>>0;
+  }
+  return [a0,b0,c0,d0].map(v=>[0,8,16,24].map(s=>("0"+((v>>>s)&255).toString(16)).slice(-2)).join("")).join("");
+}
+function normalizeUsername(raw){
+  return raw.trim().toLowerCase().replace(/[أإآٱ]/g,"ا").replace(/ى|ئ/g,"ي").replace(/ؤ/g,"و").replace(/ة/g,"ه")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/\s+/g," ");
+}
+const synthEmail = u => "u"+md5hex(normalizeUsername(u))+MEMBER_DOMAIN;
+
+var C={role:"none",email:null,username:null,verified:false,status:"",members:[],owner:null,error:null};
+var fbAuth=null, fbDb=null, unsubs=[], pushTimer=null, applying=false, lastRemote=0, pendingMigrate=false;
+try{ firebase.initializeApp(FIREBASE_CONFIG); fbAuth=firebase.auth(); fbDb=firebase.firestore(); }catch(e){ console.warn("firebase off",e); }
+
+function authError(e,dup){
+  const c=(e&&e.code)||"";
+  if(c==="auth/email-already-in-use") return dup||"الإيميل ده متسجل بيه حساب، جرّب تسجيل الدخول";
+  if(["auth/wrong-password","auth/invalid-credential","auth/invalid-login-credentials"].includes(c)) return "الإيميل/اسم المستخدم أو الباسورد غلط";
+  if(c==="auth/user-not-found") return "مفيش حساب بالبيانات دي";
+  if(c==="auth/weak-password") return "الباسورد ضعيف، ٦ حروف على الأقل";
+  if(c==="auth/invalid-email") return "الإيميل مش صح";
+  if(c==="auth/network-request-failed") return "مفيش نت، جرّب تاني";
+  if(c==="auth/too-many-requests") return "محاولات كتير، استنى شوية وجرّب تاني";
+  return "حصلت مشكلة، جرّب تاني";
+}
+function setStatus(s){ C.status=s; if(route.name==="settings"&&!document.querySelector(".modal-bg")) render(); }
+function stopSync(){ unsubs.forEach(u=>{try{u()}catch(e){}}); unsubs=[]; clearTimeout(pushTimer); C.owner=null; C.members=[]; }
+function stripSamples(d){
+  const sp=new Set(d.persons.filter(p=>p.isSample).map(p=>p.id)), so=new Set(d.occasions.filter(o=>o.isSample).map(o=>o.id));
+  d.persons=d.persons.filter(p=>!p.isSample); d.occasions=d.occasions.filter(o=>!o.isSample);
+  d.entries=d.entries.filter(e=>!e.isSample&&!sp.has(e.personId)&&!so.has(e.occasionId));
+  d.settlements=d.settlements.filter(s=>!s.isSample&&!sp.has(s.personId)); return d;
+}
+function isMemberEmail(e){ return !!e && e.endsWith(MEMBER_DOMAIN); }
+
+if(fbAuth) fbAuth.onAuthStateChanged(async user=>{
+  if(!user){
+    stopSync(); Object.assign(C,{role:"none",email:null,username:null,verified:false,status:""});
+    if(SCOPE!=="guest") loadScope("guest");
+    if(!localStorage.getItem("elnokta-skip")) showGate("signin"); else hideGate();
+    render(); return;
+  }
+  hideGate();
+  const email=user.email||"";
+  if(isMemberEmail(email)) return startMember(user);
+  try{ await user.reload(); }catch(e){}
+  prepareScope(user.uid);
+  C.role="owner"; C.email=email; C.username=null; C.verified=user.emailVerified;
+  if(!user.emailVerified){ stopSync(); C.status="لازم تأكد إيميلك الأول"; render(); if(pendingMigrate) showGate("verify"); return; }
+  pendingMigrate=false; startSync(user.uid,"owner");
+});
+function prepareScope(uid){
+  if(SCOPE===uid) return;
+  if(pendingMigrate && !localStorage.getItem(keyFor(uid))){
+    const g=JSON.parse(localStorage.getItem(keyFor("guest"))||"null");
+    if(g){ const d=stripSamples(g); d.lastModified=Date.now(); localStorage.setItem(keyFor(uid),JSON.stringify(d)); }
+  }
+  loadScope(uid);
+}
+async function startMember(user){
+  const mk="elnokta-member-"+user.uid; let ownerId=localStorage.getItem(mk), uname=localStorage.getItem(mk+"-name")||"";
+  try{
+    const m=await fbDb.collection("memberships").doc(user.uid).get();
+    if(m.exists){ ownerId=m.data().ownerId; uname=m.data().username||uname; localStorage.setItem(mk,ownerId); localStorage.setItem(mk+"-name",uname); }
+    else ownerId=null;
+  }catch(e){ /* offline: use cached */ }
+  if(!ownerId){ C.error="الحساب ده مش مربوط بصاحب حساب"; await fbAuth.signOut(); showGate("signin"); return; }
+  prepareScope(ownerId);
+  Object.assign(C,{role:"member",email:null,username:uname,verified:true});
+  startSync(ownerId,"member",user.uid);
+}
+function startSync(ownerUid,role,memberUid){
+  stopSync(); C.owner=ownerUid; C.status="بيشتغل…";
+  const ref=fbDb.collection("users").doc(ownerUid);
+  unsubs.push(ref.onSnapshot({includeMetadataChanges:true},snap=>{
+    if(snap.metadata.hasPendingWrites) return;
+    if(snap.metadata.fromCache){ setStatus(navigator.onLine?"بيشتغل…":"أوفلاين، هيتزامن لما النت يرجع"); return; }
+    if(!snap.exists){ lastRemote=0; pushNow(); return; }
+    const remote=snap.data().updatedAt||0, local=data.lastModified||0; lastRemote=remote;
+    if(remote>local){
+      try{
+        const d=JSON.parse(snap.data().payload); d.lastModified=remote; applying=true; data=d;
+        localStorage.setItem(keyFor(SCOPE),JSON.stringify(d)); applying=false;
+        setStatus("متزامن ✓"); if(!document.querySelector(".modal-bg")&&TABS.some(t=>t[0]===route.name)) render();
+      }catch(e){ applying=false; setStatus("مشكلة في قراءة البيانات"); }
+    } else if(local>remote) pushNow(); else setStatus("متزامن ✓");
+  },err=>setStatus("مشكلة في المزامنة")));
+  if(role==="owner") unsubs.push(ref.collection("members").onSnapshot(s=>{
+    C.members=s.docs.map(d=>({uid:d.id,username:d.data().username||""})).sort((a,b)=>a.username.localeCompare(b.username,"ar"));
+    if(route.name==="settings"&&!document.querySelector(".modal-bg")) render();
+  },()=>{}));
+  if(role==="member") unsubs.push(ref.collection("members").doc(memberUid).onSnapshot(s=>{
+    if(!s.exists&&!s.metadata.fromCache){ C.error="صاحب الحساب وقّف حسابك"; fbAuth.signOut(); }
+  },()=>{}));
+  render();
+}
+function onLocalSave(){
+  if(applying||!C||!C.owner) return;
+  clearTimeout(pushTimer); pushTimer=setTimeout(pushNow,1500);
+}
+function pushNow(){
+  if(!C.owner||!fbDb) return;
+  if(!navigator.onLine){ setStatus("أوفلاين، هيتزامن لما النت يرجع"); return; }
+  setStatus("بيترفع…"); const lm=data.lastModified||0;
+  fbDb.collection("users").doc(C.owner).set({payload:JSON.stringify(data),updatedAt:lm},{merge:true})
+    .then(()=>{ lastRemote=lm; setStatus("متزامن ✓"); })
+    .catch(()=>setStatus("مشكلة في المزامنة، هنحاول تاني مع أول تعديل"));
+}
+addEventListener("online",()=>{ if(C.owner&&(data.lastModified||0)>lastRemote) pushNow(); });
+
+/* ---- auth actions ---- */
+async function doSignIn(id,pw){
+  id=id.trim(); const email=id.includes("@")?id:synthEmail(id);
+  await fbAuth.signInWithEmailAndPassword(email,pw);
+}
+async function doSignUp(email,pw){
+  pendingMigrate=true;
+  try{ const r=await fbAuth.createUserWithEmailAndPassword(email.trim(),pw); try{await r.user.sendEmailVerification();}catch(e){} }
+  catch(e){ pendingMigrate=false; throw e; }
+}
+function doSignOut(){ localStorage.removeItem("elnokta-skip"); C.error=null; fbAuth.signOut(); }
+async function checkVerified(){
+  const u=fbAuth.currentUser; if(!u) return;
+  try{ await u.reload(); }catch(e){ toast("مفيش نت، جرّب تاني"); return; }
+  if(u.emailVerified){ await u.getIdToken(true); hideGate(); pendingMigrate=false; C.verified=true; prepareScope(u.uid); startSync(u.uid,"owner"); toast("الإيميل اتأكد ✅"); }
+  else toast("لسه الإيميل مااتأكدش، افتح اللينك اللي وصلك");
+}
+async function resendVerification(){
+  try{ await fbAuth.currentUser.sendEmailVerification(); toast("بعتنا اللينك تاني ✅"); }catch(e){ toast(authError(e)); }
+}
+
+/* ---- gate (login / sign-up) ---- */
+function hideGate(){ const g=document.getElementById("gate"); if(g) g.remove(); }
+function showGate(mode,err){
+  hideGate(); if(!fbAuth){ return; }
+  const g=document.createElement("div"); g.id="gate";
+  g.style.cssText="position:fixed;inset:0;z-index:90;overflow-y:auto;display:flex;justify-content:center;background:linear-gradient(180deg,#2E1065,#4C1D95,#6D28D9);color:#fff";
+  const e=err||C.error||""; C.error=null;
+  const fld="width:100%;padding:18px 16px;border-radius:14px;border:1px solid var(--outline);background:transparent;color:var(--on-surface);font-size:16px;font-family:inherit;outline:none;margin-bottom:14px";
+  const btn=(label,act)=>`<button id="g-go" onclick="${act}" style="width:100%;height:56px;border:none;border-radius:28px;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:17px;font-family:inherit;cursor:pointer;margin-top:4px">${label}</button>`;
+  const lnk=(t,a)=>`<button onclick="${a}" style="border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:15px;cursor:pointer;padding:6px 0">${t}</button>`;
+  const errBox=`<div id="gate-err" style="color:var(--red);font-size:13px;min-height:18px;margin:-4px 0 6px">${esc(e)}</div>`;
+  let card="", after="";
+  if(mode==="verify"){
+    card=`<div style="font-weight:700;font-size:20px;margin-bottom:10px">أكّد إيميلك 📧</div>
+    <div style="font-size:14px;color:var(--on-surface-variant);line-height:1.9;margin-bottom:14px">بعتنالك لينك على <b dir="ltr">${esc(C.email||"")}</b>. افتحه وبعدين اضغط «أكدت الإيميل». المزامنة مش هتشتغل غير بعد التأكيد.</div>
+    ${btn("أكدت الإيميل","checkVerified()")}<div style="height:8px"></div>
+    <div style="display:flex;justify-content:space-between">${lnk("ابعت اللينك تاني","resendVerification()")}${lnk("كمّل دلوقتي","hideGate()")}</div>`;
+  } else if(mode==="reset"){
+    card=`<div style="font-weight:700;font-size:20px;margin-bottom:12px">نسيت الباسورد</div>
+    <div style="font-size:13px;color:var(--on-surface-variant);margin-bottom:12px;line-height:1.8">اكتب إيميلك وهنبعتلك لينك تغيّر بيه الباسورد. الأعضاء بيطلبوا من صاحب الحساب.</div>
+    <input id="g-id" type="email" dir="ltr" placeholder="الإيميل" autocomplete="email" style="${fld}">${errBox}
+    ${btn("ابعت اللينك","gateSubmit('reset')")}<div style="height:8px"></div>${lnk("رجوع","showGate('signin')")}`;
+  } else {
+    const up=mode==="signup";
+    card=`<div style="font-weight:700;font-size:20px;margin-bottom:16px">${up?"إنشاء حساب":"تسجيل الدخول"}</div>
+    <input id="g-id" dir="ltr" ${up?'type="email"':''} placeholder="${up?"الإيميل":"الإيميل أو اسم المستخدم"}" autocomplete="username" style="${fld}">
+    <input id="g-pw" type="password" dir="ltr" placeholder="الباسورد" autocomplete="${up?"new-password":"current-password"}" style="${fld}">
+    ${up?`<input id="g-pw2" type="password" dir="ltr" placeholder="أكّد الباسورد" autocomplete="new-password" style="${fld}">`:""}
+    ${errBox}${btn(up?"إنشاء حساب":"دخول",`gateSubmit('${mode}')`)}
+    <div style="display:flex;justify-content:space-between;margin-top:10px">${up?lnk("عندك حساب؟ سجّل دخول","showGate('signin')"):lnk("جديد؟ اعمل حساب","showGate('signup')")}${up?"":lnk("نسيت الباسورد؟","showGate('reset')")}</div>`;
+    after=`<div style="font-size:14px;line-height:1.9;margin:18px 4px 0;opacity:.95">عضو مشترك؟ ادخل باسم المستخدم والباسورد اللي صاحب الحساب دهولك.</div>
+    <div style="text-align:center;margin-top:26px"><button onclick="localStorage.setItem('elnokta-skip','1');hideGate();render()" style="border:none;background:transparent;color:#fff;font-family:inherit;font-size:15px;cursor:pointer">استمرار بدون حساب (بياناتك على الموبايل ده بس)</button></div>`;
+  }
+  g.innerHTML=`<div style="width:100%;max-width:420px;padding:20px 20px 40px"><div style="text-align:center;margin:44px 0 28px"><div style="font-size:64px">👑</div><div style="font-size:40px;font-weight:700">النقطة</div><div style="font-size:15px;opacity:.9;margin-top:14px">نقطة الفرح .. في مكان واحد</div></div><div class="card" style="padding:20px;color:var(--on-surface)">${card}</div>${after}</div>`;
+  document.body.appendChild(g);
+}
+async function gateSubmit(mode){
+  const id=(document.getElementById("g-id")||{}).value||"", pw=(document.getElementById("g-pw")||{}).value||"";
+  const er=m=>{ const x=document.getElementById("gate-err"); if(x) x.textContent=m; };
+  const btn=document.getElementById("g-go"); if(btn) btn.disabled=true;
+  try{
+    if(mode==="reset"){ if(!id.includes("@")) return er("اكتب إيميل صح"); await fbAuth.sendPasswordResetEmail(id.trim()); showGate("signin","بعتنا اللينك على إيميلك ✅"); return; }
+    if(!id.trim()||!pw) return er("املا الخانات كلها");
+    if(mode==="signup"){
+      if(pw!==(document.getElementById("g-pw2")||{}).value) return er("الباسوردين مش زي بعض");
+      await doSignUp(id,pw);
+    } else await doSignIn(id,pw);
+  }catch(e){ er(authError(e)); }
+  finally{ if(btn) btn.disabled=false; }
+}
+
+/* ---- settings cards ---- */
+function cloudCardHtml(){
+  if(C.role==="none"){
+    return `<div class="card" style="margin-bottom:10px"><div style="padding:16px">
+      <div class="row"><span style="font-size:20px">☁️</span><div style="width:12px"></div><span style="font-weight:700;font-size:16px">المزامنة السحابية</span></div>
+      <div style="height:8px"></div>
+      <div style="font-size:13px;color:var(--on-surface-variant);line-height:1.8">سجّل دخولك عشان بياناتك تتحفظ في السحابة وتفتحها من أي موبايل. من غير حساب، كل حاجة بتفضل على موبايلك بس.</div>
+      <div style="height:10px"></div>
+      <button class="btn-primary" onclick="${fbAuth?"showGate('signin')":"toast('المزامنة مش متاحة دلوقتي')"}">تسجيل الدخول / إنشاء حساب</button></div></div>`;
+  }
+  const who=C.role==="member"?`${esc(C.username)} (عضو)`:esc(C.email);
+  return `<div class="card" style="margin-bottom:10px"><div style="padding:16px">
+    <div class="row"><span style="font-size:20px">☁️</span><div style="width:12px"></div><span style="font-weight:700;font-size:16px">المزامنة السحابية</span></div>
+    <div style="height:12px"></div>
+    <div style="font-weight:700;font-size:14px;word-break:break-all">متسجل: <span dir="ltr">${who}</span></div>
+    <div style="height:8px"></div>
+    <div style="font-size:13px;color:var(--on-surface-variant)">${esc(C.status)}</div>
+    ${C.role==="owner"&&!C.verified?`<div style="height:10px"></div><div class="row" style="gap:8px"><button class="btn-outline" onclick="checkVerified()">أكدت الإيميل</button><button class="btn-outline" onclick="resendVerification()">ابعت اللينك تاني</button></div>`:""}
+    <div style="height:8px"></div>
+    <button class="btn-text" style="color:var(--red);padding:14px 20px" onclick="doSignOut()">تسجيل الخروج</button></div></div>`;
+}
+function membersCardHtml(){
+  if(C.role!=="owner") return "";
+  return `<div class="card" style="margin-bottom:10px"><div style="padding:16px">
+    <div class="row"><span style="font-size:20px">👥</span><div style="width:12px"></div><span style="font-weight:700;font-size:16px">الأعضاء المشتركين</span></div>
+    <div style="height:8px"></div>
+    <div style="font-size:13px;color:var(--on-surface-variant);line-height:1.9">ضيف حد من عيلتك يشوف ويعدل نفس الحسابات من موبايله. هيدخل باسم المستخدم والباسورد اللي بتعملهوله.</div>
+    <div style="height:12px"></div>
+    ${C.members.length?C.members.map(m=>`<div class="row" style="padding:8px 0"><span style="font-size:18px">👤</span><div style="width:10px"></div><span style="font-weight:700;flex:1">${esc(m.username)}</span>
+      <button class="btn-text" style="color:var(--red)" onclick="confirmDialog('شيل ${esc(m.username)}؟','مش هيقدر يدخل على الحسابات تاني.','شيل',()=>removeMember('${m.uid}'))">شيل</button></div>`).join(""):
+      `<div style="font-size:13px;color:var(--on-surface-variant)">مفيش أعضاء لسه</div>`}
+    <div style="height:12px"></div>
+    <button class="btn-primary" style="background:var(--primary);color:var(--on-primary)" onclick="${C.verified?"addMemberDialog()":"toast('أكّد إيميلك الأول')"}">➕ إضافة عضو</button></div></div>`;
+}
+function addMemberDialog(){
+  openModal(`<div style="font-weight:700;font-size:18px;margin-bottom:6px">إضافة عضو</div>
+    <div style="font-size:12px;color:var(--on-surface-variant);margin-bottom:10px">اسم المستخدم لازم يكون مختلف عن أي حد تاني على التطبيق.</div>
+    <input class="field" id="m-user" placeholder="اسم المستخدم" autocomplete="off" style="margin-bottom:10px">
+    <input class="field" id="m-pw" type="text" dir="ltr" placeholder="الباسورد (٦ حروف على الأقل)" autocomplete="off">
+    <div id="m-err" style="color:var(--red);font-size:13px;min-height:20px;margin-top:6px"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn-text" onclick="closeModal()">إلغاء</button>
+    <button class="btn-text" id="m-go" style="font-weight:700" onclick="addMember()">إضافة</button></div>`);
+}
+async function addMember(){
+  const name=document.getElementById("m-user").value.trim().replace(/\s+/g," "), pw=document.getElementById("m-pw").value;
+  const er=m=>document.getElementById("m-err").textContent=m;
+  if(name.length<2) return er("اسم المستخدم قصير"); if(name.includes("@")) return er("من غير @ في اسم المستخدم");
+  if(pw.length<6) return er("الباسورد ٦ حروف على الأقل");
+  const owner=fbAuth.currentUser; if(!owner) return er("سجّل دخولك الأول");
+  document.getElementById("m-go").disabled=true; let sec=null;
+  try{
+    sec=firebase.initializeApp(FIREBASE_CONFIG,"membermgr"+Date.now());
+    const r=await sec.auth().createUserWithEmailAndPassword(synthEmail(name),pw);
+    const muid=r.user.uid; await sec.auth().signOut();
+    await fbDb.collection("users").doc(owner.uid).collection("members").doc(muid).set({username:name,createdAt:Date.now()});
+    await fbDb.collection("memberships").doc(muid).set({ownerId:owner.uid,username:name});
+    closeModal(); toast("اتضاف العضو ✅");
+  }catch(e){ er(authError(e,"اسم المستخدم ده متاخد قبل كده")); const b=document.getElementById("m-go"); if(b) b.disabled=false; }
+  finally{ try{ if(sec) await sec.delete(); }catch(e){} }
+}
+async function removeMember(uid){
+  try{ await fbDb.collection("users").doc(C.owner).collection("members").doc(uid).delete();
+    try{ await fbDb.collection("memberships").doc(uid).delete(); }catch(e){} toast("اتشال ✅"); }
+  catch(e){ toast("مش قادر أشيله دلوقتي"); }
+}
+
+/* ================= boot ================= */
+const _origBack = back;
+back = function(){
+  if(route.name==="person" && route.back==="occasion") return go("occasion",{id:route.backOcc,back:"occasions"});
+  if(route.back==="person" && route.backId) return go("person",{id:route.backId,back:"people"});
+  if(route.back==="occasion" && route.backOcc) return go("occasion",{id:route.backOcc,back:"occasions"});
+  go(route.back||"dashboard");
+};
+const _scr = new URLSearchParams(location.search).get("screen");
+if(_scr){ if(_scr==="person") route={name:"person",id:data.persons[0].id,back:"people"};
+  else if(_scr==="occasion") route={name:"occasion",id:data.occasions[0].id,back:"occasions"};
+  else if(_scr==="edit") route={name:"edit",entryId:data.entries[0].id,back:"dashboard"};
+  else route={name:_scr}; }
+if(new URLSearchParams(location.search).get("theme")==="dark") data.themeMode="DARK";
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
