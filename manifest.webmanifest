@@ -1,0 +1,15 @@
+{
+  "name": "النقطة - El Nokta",
+  "short_name": "النقطة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2E1065",
+  "theme_color": "#4C1D95",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
