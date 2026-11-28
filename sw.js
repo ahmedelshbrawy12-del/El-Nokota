@@ -1,4 +1,4 @@
-const CACHE = "elnokta-v2.3.2";
+const CACHE = "elnokta-v2.3.3";
 const SHELL = ["./","index.html","manifest.webmanifest","icon.svg"];
 const SDK = ["app","auth","firestore"].map(n => "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + "-compat.js");
 self.addEventListener("install", e => {
